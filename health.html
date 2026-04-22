@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Health Facilities</title>
+</head>
+<body>
+
+<h2>🏥 Health Facilities</h2>
+<table border="1" id="healthTable"></table>
+
+<script>
+fetch("http://127.0.0.1:8000/health")
+.then(res => res.json())
+.then(data => {
+  let table = "<tr><th>Name</th><th>Type</th><th>Staff</th></tr>";
+
+  data.forEach(h => {
+    table += `<tr>
+      <td>${h.name}</td>
+      <td>${h.type}</td>
+      <td>${h.staff}</td>
+    </tr>`;
+  });
+
+  document.getElementById("healthTable").innerHTML = table;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Berahle District Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        canvas {
+            max-width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 Berahle District Dashboard</h1>
+
+<div class="grid">
+    <div class="card">
+        <h3>Population</h3>
+        <p id="population">Loading...</p>
+    </div>
+
+    <div class="card">
+        <h3>Area (km²)</h3>
+        <p id="area">Loading...</p>
+    </div>
+
+    <div class="card">
+        <h3>Zone</h3>
+        <p id="zone">Loading...</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📈 Population Chart</h3>
+    <canvas id="chart"></canvas>
+</div>
+
+<script>
+async function loadData() {
+    const response = await fetch("http://127.0.0.1:8000/data");
+    const data = await response.json();
+
+    // If it's a list, take first record
+    const d = Array.isArray(data) ? data[0] : data;
+
+    document.getElementById("population").innerText = d["Population"];
+    document.getElementById("area").innerText = d["Area (km2)"];
+    document.getElementById("zone").innerText = d["Zone"];
+
+    // Chart
+    new Chart(document.getElementById("chart"), {
+        type: "bar",
+        data: {
+            labels: ["Population"],
+            datasets: [{
+                label: "Population",
+                data: [d["Population"]]
+            }]
+        }
+    });
+}
+
+loadData();
+</script>
+
+</body>
+</html>
